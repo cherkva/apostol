@@ -1,6 +1,6 @@
 # Апостол на съвременен български
 
-The Apostle (the book of Epistle readings) of the Bulgarian Orthodox Church as Markdown text, in today's spelling, made from a scan. It is published at https://cherkva.org/epistle/. The [church calendar](https://github.com/cherkva/calendar) links each day to its readings here.
+The Epistle book (*Апостол*) of the Bulgarian Orthodox Church as Markdown text, in today's spelling, made from a scan. It is published at https://cherkva.org/epistle/. The [church calendar](https://github.com/cherkva/calendar) links each day to its readings here.
 
 Source: *Апостол, съдържащ подредени апостолски чтения за през всички дни на годината*, published by the Holy Synod, Sofia 1926. It is the book whose pages the Typikon of 1980 and the Patriarchate's yearly calendars refer to.
 
