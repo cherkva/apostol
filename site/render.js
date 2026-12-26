@@ -84,7 +84,7 @@ const refs = page => page.readings.map(r => r.ref);
 const silent = page => /^(\d+|[a-z-]+)$/.test(page.slug.split('/').at(-1)) && page.slug.includes('/') && !page.readings.length;
 const DATED = new Set(['pentecostarion', 'weeks', 'triodion', ...MONTHS.map(m => m.slug)]);
 
-// One page of the Apostle.
+// One page of the Epistle book.
 export function renderPage(page, { crumbs, prev, next }) {
   const root = rootOf(page.slug), env = { root };
   const name = pageName(page.slug, page.title), full = label(page).replace(`${name}. `, `${name}: `);
@@ -230,7 +230,7 @@ export function renderHome(pages, childrenOf) {
     main: `<main class="in home" id="text">
 <h1>Апостол</h1>
 <p class="lead">Апостолските четива за всички дни на годината, с прокимените, на български език. По изданието на Св. Синод от 1926 г., с днешен правопис.</p>
-<p class="made" lang="en">The Apostle (Epistle readings) is in Bulgarian only. The <a href="https://cherkva.org/calendar/?lang=en">calendar</a> is also in English.</p>
+<p class="made" lang="en">The Epistle book is in Bulgarian only. The <a href="https://cherkva.org/calendar/?lang=en">calendar</a> is also in English.</p>
 <section class="today scripted" id="today"></section>
 <search class="scripted"><form class="search" id="search"><label for="q">Намерете ден, празник или място от Библията</label>
 <input id="q" type="search" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="6 декември, Никулден, Рим. 8" aria-describedby="found"></form>
