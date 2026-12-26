@@ -1,0 +1,117 @@
+/* Each file holds every weight. A new kind of letter, such as Church Slavonic, needs its own file from the same family. */
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-sans-cyrillic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-sans-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sofia Sans";font-style:italic;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-sans-cyrillic-italic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";font-style:italic;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-sans-latin-italic.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-style:normal;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-cyrillic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-style:normal;font-weight:1 1000;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* These stand in until the fonts arrive. They are as wide as the fonts, so that few lines break differently afterwards. */
+@font-face{font-family:"Sofia Sans Stand-in";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:98%;ascent-override:91.8%;descent-override:30.6%;line-gap-override:0%}
+@font-face{font-family:"Sofia Sans Extra Condensed Stand-in";src:local("Arial Bold"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto");font-weight:700;size-adjust:66%;ascent-override:136.4%;descent-override:45.5%;line-gap-override:0%}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#240c0e);--ink:light-dark(#1d1113,#fdf0ea);--soft:light-dark(#6a5558,#d3b5ae);--line:light-dark(#e3d5d3,#54292c);
+  --red:light-dark(#a8161c,#ff8a80);--mark:light-dark(#fdeecb,#4d2f12);--band:#a8161c;--stone:light-dark(#1d1113,#0d0405)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.6 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,h6,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,h4,h5,h6,.name{font-family:"Sofia Sans Extra Condensed","Sofia Sans Extra Condensed Stand-in","Arial Narrow",sans-serif;font-weight:800;line-height:1.08;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid light-dark(#0b57d0,#ffd27a);outline-offset:2px}
+.in{max-width:1120px;margin:auto;padding-inline:16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;inset:0 auto auto 0;padding:10px 16px;background:var(--bg);transform:translateY(-120%)}.skip:focus{transform:none}
+
+header{background:var(--band);color:#fff}
+header .in{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding-block:12px}
+header a{color:#fff;text-decoration:none;padding-block:6px}header a:hover{color:#fff;text-decoration:underline;text-decoration-color:currentcolor}
+header :focus-visible,footer :focus-visible{outline-color:#fff}
+.name{font-size:2.25rem}
+header nav{display:flex;gap:20px;font-weight:600}
+
+/* Icons: class="i i-print". They take the colour and the size of the text, and stay when a script changes the words beside them. */
+.i::before{content:"";display:inline-block;flex:none;width:1.125em;height:1.125em;margin-inline-end:.45em;vertical-align:-.19em;background:var(--ic,currentColor);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;forced-color-adjust:none}
+.i-book{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.3 3.7Q4.5 1.8 .8 2.3V12.9Q4.5 12.4 7.3 14.3zM8.7 3.7Q11.5 1.8 15.2 2.3V12.9Q11.5 12.4 8.7 14.3z'/%3E%3C/svg%3E")}
+.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM3.5 8.5v1.7h2V8.5zm3.5 0v1.7h2V8.5zm3.5 0v1.7h2V8.5zm-7 3v1.7h2v-1.7zm3.5 0v1.7h2v-1.7z'/%3E%3C/svg%3E")}
+.i-church{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1 9V8a7 7 0 0 1 14 0v1h-4V8a3 3 0 0 0-6 0v1zM1 10h4v2.3H1zM11 10h4v2.3h-4zM1 13.3h4V16H1zM11 13.3h4V16h-4z'/%3E%3C/svg%3E")}
+
+main{padding-block:28px 56px}
+h1{font-size:clamp(2.125rem,1.4rem + 2.6vw,3.25rem)}
+.crumbs{color:var(--soft);font-size:1rem;margin-bottom:14px}
+.when{margin-top:12px;min-height:1.6em;font-weight:600}
+.made{margin-top:4px;color:var(--soft);font-size:1rem;line-height:1.45}
+.head{margin-bottom:26px}
+.date{display:block;color:var(--red);font-size:.62em;line-height:1.2;margin-bottom:.15em}
+article h2{font-size:1.875rem;margin:44px 0 14px}.body>:first-child{margin-top:0}
+article :is(h2,h3).tone{margin:0 0 8px;font-size:1.375rem;color:var(--red)}
+article :is(h2,h3).source{margin:34px 0 12px;font-size:1.625rem;max-width:40rem}.place{color:var(--soft);font-weight:600;white-space:nowrap}
+.body h2:not(.tone,.source,.notes h2){border-top:1px solid var(--line);padding-top:26px}article h2+h3.tone{margin-top:0}
+.head,.body{max-width:42rem}
+.body p{text-wrap:pretty}
+.prokeimenon{max-width:58ch}.prokeimenon+.prokeimenon{margin-top:.35em}.red,.rubric{color:var(--red)}
+.reading{font-size:1.25rem;line-height:1.65}
+.reading::first-letter{font:800 3.1em/.8 "Sofia Sans Extra Condensed","Sofia Sans Extra Condensed Stand-in","Arial Narrow",sans-serif;float:inline-start;padding:.09em .09em 0 0;color:var(--red)}
+.rubric{max-width:58ch;margin-block:1em}.none{max-width:58ch}
+.body>p:not([class])+p:not([class]){margin-top:.85em}
+:target{scroll-margin-top:1.5rem}
+h1:target,h2:target,h3:target,.pg:target,.made :target,.notes li:target{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}
+.pg{font-size:.75em;font-weight:400;font-style:normal;color:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 .35em;margin-inline-end:.2em;font-family:"Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif}
+sup{font-size:.72em;line-height:0;font-weight:600}sup a{text-decoration:none;color:var(--red);padding-inline:.15em}
+.notes{border-top:1px solid var(--line);margin-top:48px;font-size:1rem}.notes h2{margin-top:24px}.notes li{margin-block:.6em;max-width:66ch}
+.notes li>a:first-child{color:var(--red);font-weight:700;text-decoration:none;margin-inline-end:.3em}
+
+.toc{border:solid var(--line);border-width:1px 0;padding-block:16px 18px;margin-bottom:30px;font-size:1rem;line-height:1.4}
+.toc h2{font-size:1.375rem;margin:0 0 8px}
+.toc li{padding-block:5px}.toc a{text-decoration-color:var(--line)}
+.step{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--line);margin-top:48px;padding-top:18px;line-height:1.35}
+.step a{flex:0 1 24rem;text-decoration:none;font-weight:600}.step a:hover{text-decoration:underline}.step a:last-child{text-align:end}
+
+.table{overflow-x:auto;max-width:100%}.table li{margin-block:.55em;max-width:62ch}
+table{border-collapse:collapse;font-size:1rem;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:7px 14px 7px 0;text-align:start;vertical-align:top}
+th{color:var(--soft);font-weight:600}td:last-child,th:last-child{padding-inline-end:0}
+
+.list li{padding-block:5px;line-height:1.35}.list a{display:inline-block;text-decoration-color:var(--line)}.list a:hover{text-decoration-color:currentcolor}.list b{white-space:nowrap;margin-inline-end:.25em}
+.ref{color:var(--soft);white-space:nowrap}.silent a{color:var(--soft)}
+.hint{max-width:58ch;margin-block:10px 14px;color:var(--soft)}
+.index section{margin-top:30px}.index h2{font-size:1.625rem;margin-bottom:4px}.index h2 a{text-decoration:none}.index h2 a:hover{text-decoration:underline}
+.index .list{margin-top:8px;max-width:48rem}.all{margin-top:10px}.all a{margin-inline-end:18px;text-decoration-color:var(--line)}
+.lead{max-width:58ch;margin-top:12px;font-size:1.25rem;line-height:1.45}
+.today{border-block:1px solid var(--line);margin-top:24px;padding-block:16px 18px;min-height:6.25rem}.today h2{font-size:1.875rem}.today h2::first-letter{text-transform:uppercase}.today p{margin-top:6px;max-width:66ch}
+.search{margin-top:24px}.search label{display:block;font-weight:600;margin-bottom:6px}.search input{width:100%;max-width:34rem;font-size:1.25rem;min-height:52px}
+::placeholder{color:var(--soft);opacity:1;font-weight:400}
+.found{min-height:1.6em;margin-top:6px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:0 18px}.chips a{padding-block:7px;min-width:1.75rem;text-decoration-color:var(--line);font-variant-numeric:tabular-nums}.chips a:hover{text-decoration-color:currentcolor}
+.searching :is(.groups,#find,#find+.all){display:none}.results{margin-top:4px}
+#find{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-block:20px 8px}
+#find input{width:6.5rem}
+input,button{font:600 1.0625rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:4px}
+input{border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
+button{border:0;background:var(--band);color:#fff;cursor:pointer}button:hover{background:#8a1116}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:36px 40px;border-top:1px solid var(--line);margin-top:32px;padding-top:32px}
+.wide{grid-column:1/-1}.groups h2{font-size:1.875rem;margin-bottom:6px}.groups h2 a{text-decoration:none}.groups h2 a:hover{text-decoration:underline}
+.groups li{font-size:1rem}
+.printed h1{margin-bottom:18px}.numbers{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:16px;font-variant-numeric:tabular-nums}.numbers a{min-width:3rem;padding:6px 4px;text-align:center}
+
+footer{background:var(--stone);color:#fff;font-size:.9375rem}
+footer .in{padding-block:24px 32px}footer p{max-width:80ch}footer p+p{margin-top:8px}footer a:hover{color:#fff}
+
+@media(min-width:1000px){
+  .with-toc{display:grid;grid-template:auto 1fr/minmax(0,42rem) minmax(0,1fr);column-gap:56px}
+  .with-toc .toc{grid-area:1/2/3/3;align-self:start;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;margin:0;border-width:0 0 0 1px;padding:2px 4px 2px 22px}
+}
+@media(max-width:600px){
+  #find label{flex-basis:100%}
+  .ref{white-space:normal}
+}
+@media print{
+  header,.toc,.when,.step,.crumbs,.skip,footer p:not(:first-child){display:none}
+  body{font-size:11pt}footer{background:none;color:inherit}
+}
