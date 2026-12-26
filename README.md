@@ -57,7 +57,7 @@ npm run build    # writes _site/
 
 The scripts are in [site/](site/). The pages load nothing from other sites. The front page and the pages of days load one file that is not in this repository: `/calendar/bg-orthodox-calendar.js`, which [cherkva/calendar](https://github.com/cherkva/calendar) publishes at the same address, cherkva.org. From it come today's reading, the next date of each page and the folk names for the search. Where the file is missing, only these are missing.
 
-The fonts in [site/fonts/](site/fonts/) are [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) 5.3.1 from Fontsource, unchanged, under the [SIL Open Font License](site/fonts/OFL.txt). GitHub Actions runs the tests on each pull request and publishes `main`. The picture for sharing, `site/social/epistle-bg.png`, is drawn by `social/make.js` in cherkva/calendar.
+The fonts in [site/fonts/](site/fonts/) are [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) 5.3.1 from Fontsource, unchanged, under the [SIL Open Font License](site/fonts/OFL.txt). GitHub Actions runs the tests on each pull request and publishes `main`. The picture for sharing, `site/social/epistle-bg-v2.png`, is drawn by `social/make.js` in cherkva/calendar.
 
 ## How the text was made
 
