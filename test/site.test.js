@@ -108,12 +108,14 @@ test('a page asks early for exactly the fonts that it uses', () => {
   assert.deepEqual(wrong.map(([f]) => f), []);
 });
 
-test('every page has a title, a text and a picture for sharing, and the picture is in the repository', () => {
+test('every page has a title, a text and a sharp picture for sharing, and the picture is in the repository', () => {
   const tag = (text, name) => text.match(new RegExp(`<meta property="${name}" content="([^"]+)">`))?.[1];
-  const wrong = html.filter(([, text]) => !(tag(text, 'og:title') && tag(text, 'og:description') && tag(text, 'og:image') === 'https://cherkva.org/epistle/social/epistle-bg.png'));
+  const wrong = html.filter(([, text]) => !(tag(text, 'og:title') && tag(text, 'og:description') && tag(text, 'og:image') === 'https://cherkva.org/epistle/social/epistle-bg-v2.png'));
   assert.deepEqual(wrong.map(([f]) => f), []);
-  const png = readFileSync(new URL('social/epistle-bg.png', SITE_FOLDER)), home = files.get('index.html');
+  const png = readFileSync(new URL('social/epistle-bg-v2.png', SITE_FOLDER)), home = files.get('index.html');
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [+tag(home, 'og:image:width'), +tag(home, 'og:image:height')]);
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2400, 1260]); // twice the least that Facebook asks for
+  assert.ok(png.length < 600_000, 'too large for WhatsApp');
 });
 
 test('no page uses an id twice, and every page has one main heading', () => {
