@@ -1,8 +1,8 @@
 {
-  "name": "cherkva-apostol",
+  "name": "cherkva-epistle",
   "version": "1.0.0",
   "private": true,
-  "description": "Builds https://cherkva.org/apostol from the Markdown text of the Apostle",
+  "description": "Builds https://cherkva.org/epistle from the Markdown text of the Apostle",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

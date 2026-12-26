@@ -1,6 +1,6 @@
 // The names a reader sees: the groups of pages, the Bible books, and how an address is cited.
 
-export const SITE = 'https://cherkva.org/apostol/';
+export const SITE = 'https://cherkva.org/epistle/';
 
 // The files in the order of the book. The last one is ours.
 export const FILES = [

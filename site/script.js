@@ -2,7 +2,7 @@
 // The days come from the calendar's own file, /calendar/bg-orthodox-calendar.js. Without it the search still finds the printed names.
 (() => {
   const C = window.BgOrthodoxCalendar, $ = id => document.getElementById(id);
-  const HERE = 'https://cherkva.org/apostol/', CALENDAR = 'https://cherkva.org/calendar/';
+  const HERE = 'https://cherkva.org/epistle/', CALENDAR = 'https://cherkva.org/calendar/';
   const pad = n => String(n).padStart(2, '0');
   const now = new Date();
   // The day n days from today, by the reader's own clock.
