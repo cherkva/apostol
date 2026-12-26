@@ -15,10 +15,10 @@ test('every link inside the site opens an existing page and place', () => {
   let count = 0;
   for (const [from, text] of html) {
     for (const [, link] of text.matchAll(/(?:href="|content="0; url=)([^"]*)"/g)) {
-      const url = new URL(link, `https://cherkva.org/apostol/${from.replace(/index\.html$/, '')}`);
-      if (url.origin !== 'https://cherkva.org' || !url.pathname.startsWith('/apostol/')) continue;
+      const url = new URL(link, `https://cherkva.org/epistle/${from.replace(/index\.html$/, '')}`);
+      if (url.origin !== 'https://cherkva.org' || !url.pathname.startsWith('/epistle/')) continue;
       count++;
-      const path = url.pathname.slice('/apostol/'.length);
+      const path = url.pathname.slice('/epistle/'.length);
       const to = !path || path.endsWith('/') ? `${path}index.html` : path;
       if (/^(style\.css|favicon\.svg|fonts\/.+)$/.test(to)) {
         if (!existsSync(new URL(to, SITE_FOLDER))) bad.push(`${from}: ${link}`);
@@ -38,7 +38,7 @@ test('the pages load nothing from other sites', () => {
   assert.ok(loads.length > html.length);
   // The page for wrong addresses can open at any depth, so its links are whole addresses of this site.
   // The icons are drawings inside the styles. The w3.org address in them is the name of the SVG format, and nothing is loaded from it.
-  const own = ['https://cherkva.org/apostol/', "xmlns='http://www.w3.org/2000/svg'"];
+  const own = ['https://cherkva.org/epistle/', "xmlns='http://www.w3.org/2000/svg'"];
   assert.deepEqual([...loads, css].filter(s => /(https?:)?\/\//.test(own.reduce((t, o) => t.replaceAll(o, ''), s))), []);
 });
 
@@ -110,9 +110,9 @@ test('a page asks early for exactly the fonts that it uses', () => {
 
 test('every page has a title, a text and a picture for sharing, and the picture is in the repository', () => {
   const tag = (text, name) => text.match(new RegExp(`<meta property="${name}" content="([^"]+)">`))?.[1];
-  const wrong = html.filter(([, text]) => !(tag(text, 'og:title') && tag(text, 'og:description') && tag(text, 'og:image') === 'https://cherkva.org/apostol/social/apostol-bg.png'));
+  const wrong = html.filter(([, text]) => !(tag(text, 'og:title') && tag(text, 'og:description') && tag(text, 'og:image') === 'https://cherkva.org/epistle/social/epistle-bg.png'));
   assert.deepEqual(wrong.map(([f]) => f), []);
-  const png = readFileSync(new URL('social/apostol-bg.png', SITE_FOLDER)), home = files.get('index.html');
+  const png = readFileSync(new URL('social/epistle-bg.png', SITE_FOLDER)), home = files.get('index.html');
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [+tag(home, 'og:image:width'), +tag(home, 'og:image:height')]);
 });
 

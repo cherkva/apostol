@@ -48,7 +48,7 @@ function shell({ slug, title, description, main, canonical = slug && `${slug}/`,
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${canonical}">
-<meta property="og:image" content="${SITE}social/apostol-bg.png">
+<meta property="og:image" content="${SITE}social/epistle-bg.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@ ${head}</head>
 ${main}
 <footer><div class="in">
   <p>Текстът е от „Апостол“, издание на Св. Синод на Българската църква, София, 1926. Думите на книгата са запазени, а правописът е днешният. Бележките под текста са добавени тук.</p>
-  <p id="made">Текстът е разчетен от сканирано копие с помощта на изкуствен интелект и не е прочетен изцяло от човек. <a href="${root}about/">Как е направен и какво е променено</a>. За грешка пишете <a href="https://github.com/cherkva/apostol/issues">на страницата на проекта</a>.</p>
+  <p id="made">Текстът е разчетен от сканирано копие с помощта на изкуствен интелект и не е прочетен изцяло от човек. <a href="${root}about/">Как е направен и какво е променено</a>. За грешка пишете <a href="https://github.com/cherkva/epistle/issues">на страницата на проекта</a>.</p>
   <p>Независим проект, а не официален сайт на Българската православна църква.</p>
 </div></footer>
 </body>

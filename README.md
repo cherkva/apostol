@@ -1,6 +1,6 @@
 # Апостол на съвременен български
 
-The Apostle (the book of Epistle readings) of the Bulgarian Orthodox Church as Markdown text, in today's spelling, made from a scan. It is published at https://cherkva.org/apostol/. The [church calendar](https://github.com/cherkva/calendar) links each day to its readings here.
+The Apostle (the book of Epistle readings) of the Bulgarian Orthodox Church as Markdown text, in today's spelling, made from a scan. It is published at https://cherkva.org/epistle/. The [church calendar](https://github.com/cherkva/calendar) links each day to its readings here.
 
 Source: *Апостол, съдържащ подредени апостолски чтения за през всички дни на годината*, published by the Holy Synod, Sofia 1926. It is the book whose pages the Typikon of 1980 and the Patriarchate's yearly calendars refer to.
 
@@ -32,7 +32,7 @@ The words are those of 1926. The spelling is today's: no ѣ, ѫ or final ъ, `в
 
 ## Addresses
 
-| What | Address under `https://cherkva.org/apostol` |
+| What | Address under `https://cherkva.org/epistle` |
 | --- | --- |
 | A fixed day | `/may/21/` |
 | A day from Pascha to Pentecost | `/pentecostarion/blind-man/` |
@@ -41,9 +41,11 @@ The words are those of 1926. The spelling is today's: no ѣ, ѫ or final ъ, `в
 | A general reading | `/general/martyr/#1` |
 | A printed page | `/page/151/` |
 
-https://cherkva.org/apostol/addresses.txt lists them all. https://cherkva.org/apostol/readings.txt lists the readings with their printed pages and Bible places. The calendar keeps a copy of it for its tests.
+https://cherkva.org/epistle/addresses.txt lists them all. https://cherkva.org/epistle/readings.txt lists the readings with their printed pages and Bible places. The calendar keeps a copy of it for its tests.
 
 Addresses are permanent. `npm test` compares them with [addresses.tsv](addresses.tsv). After adding one, run `npm run lock`. It refuses to drop or move a published one.
+
+On its first day, 26 December 2026, the site was at `/apostol/`. The same addresses there lead here. [cherkva/cherkva.github.io](https://github.com/cherkva/cherkva.github.io) does that in its `404.html`.
 
 ## The site
 
@@ -55,7 +57,7 @@ npm run build    # writes _site/
 
 The scripts are in [site/](site/). The pages load nothing from other sites. The front page and the pages of days load one file that is not in this repository: `/calendar/bg-orthodox-calendar.js`, which [cherkva/calendar](https://github.com/cherkva/calendar) publishes at the same address, cherkva.org. From it come today's reading, the next date of each page and the folk names for the search. Where the file is missing, only these are missing.
 
-The fonts in [site/fonts/](site/fonts/) are [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) 5.3.1 from Fontsource, unchanged, under the [SIL Open Font License](site/fonts/OFL.txt). GitHub Actions runs the tests on each pull request and publishes `main`. The picture for sharing, `site/social/apostol-bg.png`, is drawn by `social/make.js` in cherkva/calendar.
+The fonts in [site/fonts/](site/fonts/) are [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) 5.3.1 from Fontsource, unchanged, under the [SIL Open Font License](site/fonts/OFL.txt). GitHub Actions runs the tests on each pull request and publishes `main`. The picture for sharing, `site/social/epistle-bg.png`, is drawn by `social/make.js` in cherkva/calendar.
 
 ## How the text was made
 
