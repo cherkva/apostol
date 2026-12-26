@@ -18,13 +18,13 @@
   // The page that the book has under the date itself.
   const slugOf = d => `${MONTHS[+d.date.slice(5, 7) - 1]}/${+d.date.slice(8)}`;
   // Each reading with the day it belongs to: 'Евр. 2, 11–18 (26 декември)'.
-  const readings = d => d.apostle.flatMap((r, i) => [i ? '; ' : '', link(place(r.url), whole(r.bg.replace('Апостол, ', '')))]);
+  const readings = d => d.epistle.flatMap((r, i) => [i ? '; ' : '', link(place(r.url), whole(r.bg.replace('Апостол, ', '')))]);
 
   const today = $('today');
-  if (today && C?.day('2026-12-25').apostle) {
+  if (today && C?.day('2026-12-25').epistle) {
     const d = day(0), h = document.createElement('h2'), p = document.createElement('p');
     h.textContent = `Днес, ${dateOf(d)}`;
-    p.append(`${d.title.bg}. `, ...d.apostle.length ? ['Апостол: ', ...readings(d), '.'] : ['За днес няма апостол.']);
+    p.append(`${d.title.bg}. `, ...d.epistle.length ? ['Апостол: ', ...readings(d), '.'] : ['За днес няма апостол.']);
     today.append(h, p);
   } else if (today) today.hidden = true;
 
@@ -36,11 +36,11 @@
     // Eight years ahead reach 29 February from any day.
     for (let n = 0; C && !d && n < (dated ? 2930 : 800); n++) {
       const x = day(n);
-      if (silent && dated ? slugOf(x) === slug : x.apostle?.some(r => r.url.split('#')[0] === page)) d = x;
+      if (silent && dated ? slugOf(x) === slug : x.epistle?.some(r => r.url.split('#')[0] === page)) d = x;
     }
     if (d) {
       when.append(d.date === day(0).date ? 'Днес, ' : 'Следващият път: ', link(`${CALENDAR}#${d.date}`, dateOf(d, true)));
-      if (silent && d.apostle?.length) when.append('. Тогава се чете: ', ...readings(d));
+      if (silent && d.epistle?.length) when.append('. Тогава се чете: ', ...readings(d));
     } else when.hidden = true;
   }
 
@@ -59,7 +59,7 @@
     // and a page of the triodion the feasts that move with Pascha.
     const bySlug = new Map(items.map(i => [i.slug, i]));
     for (let n = 0; C && n < 366; n++) {
-      const d = day(n), moving = d.apostle?.map(r => r.url.slice(HERE.length).split('/').slice(0, 2).join('/')).find(s => /^(triodion|pentecostarion)\//.test(s));
+      const d = day(n), moving = d.epistle?.map(r => r.url.slice(HERE.length).split('/').slice(0, 2).join('/')).find(s => /^(triodion|pentecostarion)\//.test(s));
       for (const o of d.observances) bySlug.get(o.type === 'fixed' ? slugOf(d) : moving)?.words.push(...words(`${o.name.bg} ${o.folk?.bg ?? ''}`));
     }
     return { books: Object.entries(books).map(([short, names]) => [short, names.split(' ')]), items };
